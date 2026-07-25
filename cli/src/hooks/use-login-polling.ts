@@ -6,6 +6,7 @@ import { trackEvent } from '../utils/analytics'
 import { logger } from '../utils/logger'
 
 import type { User } from '../utils/auth'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 interface UseLoginPollingParams {
   loginUrl: string | null
@@ -98,7 +99,7 @@ export function useLoginPolling({
         }
         logger.error(
           {
-            error: error instanceof Error ? error.message : String(error),
+            error: getErrorMessage(error),
           },
           '💥 Unexpected error while polling login status',
         )

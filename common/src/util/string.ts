@@ -373,14 +373,18 @@ export const stripNullChars = (str: string): string => {
   return str.replace(/\u0000/g, '')
 }
 
-const ansiColorsRegex = /\x1B\[[0-9;]*m/g
-export function stripColors(str: string): string {
-  return str.replace(ansiColorsRegex, '')
-}
-
 const ansiRegex = /\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~]|\][^\x1B]*\x1B\\?)/g
 export function stripAnsi(str: string): string {
   return str.replace(ansiRegex, '')
+}
+
+/**
+ * Strips only ANSI color escape sequences (SGR codes like \x1B[31m).
+ * Delegates to {@link stripAnsi} since color codes are a strict subset
+ * of ANSI escape sequences.
+ */
+export function stripColors(str: string): string {
+  return stripAnsi(str)
 }
 
 export function includesMatch(

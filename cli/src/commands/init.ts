@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'fs'
 import path from 'path'
 
+import { getErrorMessage } from '@codebuff/common/util/error'
 import { AnalyticsEvent } from '@codebuff/common/constants/analytics-events'
 import { PRIMARY_KNOWLEDGE_FILE_NAME } from '@codebuff/common/constants/knowledge'
 
@@ -107,7 +108,7 @@ export function handleInitializationFlowLocally(): {
     } catch (error) {
       messages.push(
         `⚠️ Failed to copy \`.agents/types/${fileName}\`: ${
-          error instanceof Error ? error.message : String(error ?? 'Unknown')
+          getErrorMessage(error) || 'Unknown'
         }`,
       )
     }

@@ -10,6 +10,7 @@ import { getConfigDir as getConfigDirBase } from './config-dir'
 import { logger } from './logger'
 
 import type { CiEnv } from '@codebuff/common/types/contracts/env'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 // User schema
 const userSchema = z.object({
@@ -56,7 +57,7 @@ const userFromJson = (
   } catch (error) {
     logger.error(
       {
-        errorMessage: error instanceof Error ? error.message : String(error),
+        errorMessage: getErrorMessage(error),
         errorStack: error instanceof Error ? error.stack : undefined,
         profileName,
       },
@@ -85,7 +86,7 @@ export const getUserCredentials = (): User | null => {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error reading credentials',
     )
@@ -166,7 +167,7 @@ export const saveUserCredentials = (user: User): void => {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error saving credentials',
     )
@@ -194,7 +195,7 @@ export const clearUserCredentials = (): void => {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error clearing credentials',
     )

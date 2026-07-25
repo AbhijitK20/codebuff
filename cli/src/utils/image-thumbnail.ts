@@ -6,6 +6,7 @@
 import { Jimp, ResizeStrategy } from 'jimp'
 
 import { logger } from './logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 export interface ThumbnailPixel {
   r: number
@@ -62,7 +63,7 @@ export async function extractThumbnailColors(
     logger.warn(
       {
         source: typeof source === 'string' ? source : `Buffer(len=${source.length})`,
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Failed to extract thumbnail colors from image',
     )

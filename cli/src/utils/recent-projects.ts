@@ -3,6 +3,7 @@ import path from 'path'
 
 import { getConfigDir } from './auth'
 import { logger } from './logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const MAX_RECENT_PROJECTS = 10
 
@@ -59,7 +60,7 @@ export const loadRecentProjects = (): RecentProject[] => {
     return existingProjects.sort((a, b) => b.lastOpened - a.lastOpened)
   } catch (error) {
     logger.debug(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'Error reading recent projects',
     )
     return []
@@ -78,7 +79,7 @@ export const clearRecentProjects = (): void => {
     }
   } catch (error) {
     logger.debug(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'Error clearing recent projects',
     )
   }
@@ -102,7 +103,7 @@ export const removeRecentProject = (projectPath: string): void => {
     )
   } catch (error) {
     logger.debug(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'Error removing recent project',
     )
   }
@@ -149,7 +150,7 @@ export const saveRecentProject = (projectPath: string): void => {
     )
   } catch (error) {
     logger.debug(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'Error saving recent project',
     )
   }

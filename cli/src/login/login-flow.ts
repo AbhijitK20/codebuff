@@ -7,6 +7,7 @@ import type {
   LoginCodeResponse,
 } from '../utils/codebuff-api'
 import type { Logger } from '@codebuff/common/types/contracts/logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 // Re-export for backwards compatibility
 export type LoginUrlResponse = LoginCodeResponse
@@ -193,7 +194,7 @@ export async function pollLoginStatus(
       logger.error(
         {
           attempts,
-          error: error instanceof Error ? error.message : String(error),
+          error: getErrorMessage(error),
         },
         '💥 Network error during login status polling',
       )

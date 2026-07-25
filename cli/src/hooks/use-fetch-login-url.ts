@@ -5,6 +5,7 @@ import { LOGIN_WEBSITE_URL } from '../login/constants'
 import { generateLoginUrl } from '../login/login-flow'
 import { trackEvent } from '../utils/analytics'
 import { logger } from '../utils/logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 interface UseFetchLoginUrlParams {
   setLoginUrl: (url: string | null) => void
@@ -54,7 +55,7 @@ export function useFetchLoginUrl({
       setError(err instanceof Error ? err.message : 'Failed to get login URL')
       logger.error(
         {
-          error: err instanceof Error ? err.message : String(err),
+          error: getErrorMessage(err),
         },
         'Failed to get login URL',
       )

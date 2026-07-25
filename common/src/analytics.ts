@@ -5,6 +5,7 @@ import { AnalyticsEvent } from './constants/analytics-events'
 
 import type { TrackEventFn } from '@codebuff/common/types/contracts/analytics'
 import type { Logger } from '@codebuff/common/types/contracts/logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 let client: AnalyticsClient | undefined
 
@@ -24,7 +25,7 @@ export async function flushAnalytics(logger?: Logger) {
         distinctId: 'system',
         event: AnalyticsEvent.FLUSH_FAILED,
         properties: {
-          error: error instanceof Error ? error.message : String(error),
+          error: getErrorMessage(error),
         },
       })
     } catch {

@@ -14,6 +14,7 @@ import { getFingerprintId } from '../utils/fingerprint'
 import { logger } from '../utils/logger'
 
 import type { User } from '../utils/auth'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 /**
  * Plain-text login flow that runs outside the TUI.
@@ -41,7 +42,7 @@ export async function runPlainLogin(): Promise<void> {
     console.error(
       red(
         `Failed to generate login URL: ${
-          error instanceof Error ? error.message : String(error)
+          getErrorMessage(error)
         }`,
       ),
     )

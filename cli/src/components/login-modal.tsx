@@ -25,6 +25,7 @@ import { logger } from '../utils/logger'
 import { getLogoBlockColor, getLogoAccentColor } from '../utils/theme-system'
 
 import type { User } from '../utils/auth'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 interface LoginModalProps {
   onLoginSuccess: (user: User) => void
@@ -153,7 +154,7 @@ export const LoginModal = ({
       onError: (error) => {
         logger.error(
           {
-            error: error instanceof Error ? error.message : String(error),
+            error: getErrorMessage(error),
           },
           '❌ Login validation failed, proceeding with raw user',
         )

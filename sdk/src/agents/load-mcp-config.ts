@@ -7,6 +7,7 @@ import { mcpConfigSchema } from '@codebuff/common/types/mcp'
 import { z } from 'zod/v4'
 
 import type { MCPConfig } from '@codebuff/common/types/mcp'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 /**
  * Schema for the mcp.json file format.
@@ -167,7 +168,7 @@ export async function loadMCPConfig(options: {
         resolveMcpConfigEnv(parsedConfig)
       } catch (error) {
         if (verbose) {
-          console.error(error instanceof Error ? error.message : String(error))
+          console.error(getErrorMessage(error))
         }
         continue
       }
@@ -243,7 +244,7 @@ export function loadMCPConfigSync(options: {
         resolveMcpConfigEnv(parsedConfig)
       } catch (error) {
         if (verbose) {
-          console.error(error instanceof Error ? error.message : String(error))
+          console.error(getErrorMessage(error))
         }
         continue
       }

@@ -23,6 +23,7 @@ import { logger as defaultLogger, loggerContext } from '../utils/logger'
 
 import type { GetUserInfoFromApiKeyFn } from '@codebuff/common/types/contracts/database'
 import type { Logger } from '@codebuff/common/types/contracts/logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const getApiKeyHash = (apiKey: string): string => {
   return createHash('sha256').update(apiKey).digest('hex')
@@ -93,7 +94,7 @@ export async function validateApiKey({
     if (statusCode !== undefined && isRetryableStatusCode(statusCode)) {
       logger.error(
         {
-          error: error instanceof Error ? error.message : String(error),
+          error: getErrorMessage(error),
           statusCode,
         },
         '❌ API key validation failed - network error',
@@ -105,7 +106,7 @@ export async function validateApiKey({
     // Unknown error - wrap with statusCode for consistency
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       '❌ API key validation failed - unknown error',
     )
@@ -207,7 +208,7 @@ export function useLoginMutation(deps: UseLoginMutationDeps = {}) {
     onError: (error) => {
       logger.error(
         {
-          error: error instanceof Error ? error.message : String(error),
+          error: getErrorMessage(error),
           errorStack: error instanceof Error ? error.stack : undefined,
         },
         '❌ Login mutation failed',

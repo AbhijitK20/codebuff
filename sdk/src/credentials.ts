@@ -14,6 +14,7 @@ import { getChatGptOAuthTokenFromEnv } from './env'
 
 import type { ClientEnv } from '@codebuff/common/types/contracts/env'
 import type { User } from '@codebuff/common/util/credentials'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const chatGptOAuthSchema = z.object({
   accessToken: z.string(),
@@ -236,7 +237,7 @@ export const refreshChatGptOAuthToken = async (
 
       return newCredentials
     } catch (error) {
-      console.debug('ChatGPT OAuth token refresh failed:', error instanceof Error ? error.message : String(error))
+      console.debug('ChatGPT OAuth token refresh failed:', getErrorMessage(error))
       return null
     } finally {
       chatGptRefreshPromise = null

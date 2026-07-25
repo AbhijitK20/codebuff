@@ -15,6 +15,7 @@ import {
 import { tmpdir } from 'os'
 import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 type TargetInfo = {
   bunTarget: string
@@ -251,7 +252,7 @@ function findWebTreeSitterWasm(): string {
     throw new Error(
       `Could not locate web-tree-sitter/tree-sitter.wasm. Searched:\n  - ` +
         candidates.join('\n  - ') +
-        `\nAnd createRequire failed: ${err instanceof Error ? err.message : String(err)}`,
+        `\nAnd createRequire failed: ${getErrorMessage(err)}`,
     )
   }
 }

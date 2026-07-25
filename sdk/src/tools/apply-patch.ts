@@ -5,6 +5,7 @@ import { resolveFilePath } from './path-utils'
 import type { ApplyPatchOperation } from '@codebuff/common/tools/params/tool/apply-patch'
 import type { CodebuffToolOutput } from '@codebuff/common/tools/list'
 import type { CodebuffFileSystem } from '@codebuff/common/types/filesystem'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 type ApplyPatchResult = CodebuffToolOutput<'apply_patch'>
 type ApplyPatchJson = ApplyPatchResult[number] & { type: 'json' }
@@ -535,7 +536,7 @@ function tryApplyPatchWithFallbacks(params: {
         attemptedStrategies,
       }
     } catch (error) {
-      lastError = error instanceof Error ? error.message : String(error)
+      lastError = getErrorMessage(error)
     }
   }
 
@@ -654,6 +655,6 @@ export async function applyPatchTool(params: {
 
     return [successResult(operation.path, 'update')]
   } catch (error) {
-    return [errorResult(error instanceof Error ? error.message : String(error))]
+    return [errorResult(getErrorMessage(error))]
   }
 }

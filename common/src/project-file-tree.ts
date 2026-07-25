@@ -9,6 +9,7 @@ import { isPathInside } from './util/path'
 
 import type { CodebuffFileSystem } from './types/filesystem'
 import type { DirectoryNode, FileTreeNode } from './util/file'
+import { getErrorMessage } from './util/error'
 
 /**
  * Logs file tree errors in debug mode only.
@@ -30,7 +31,7 @@ function logFileTreeError(
 
   const err = error as { code?: string } | undefined
   const code = err?.code
-  const errorMessage = error instanceof Error ? error.message : String(error)
+  const errorMessage = getErrorMessage(error)
 
   console.debug(
     `[FileTree] ${operation} failed for "${filePath}"${

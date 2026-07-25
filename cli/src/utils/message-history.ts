@@ -6,6 +6,7 @@ import { formatTimestamp } from './helpers'
 import { logger } from './logger'
 
 import type { ChatMessage, ContentBlock, FileAttachment, ImageAttachment, TextAttachment } from '../types/chat'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const MAX_HISTORY_SIZE = 1000
 
@@ -82,7 +83,7 @@ export const loadMessageHistory = (): string[] => {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error reading message history',
     )
@@ -114,7 +115,7 @@ export const saveMessageHistory = (history: string[]): void => {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error saving message history',
     )
@@ -135,7 +136,7 @@ export const clearMessageHistory = (): void => {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error clearing message history',
     )

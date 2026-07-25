@@ -5,6 +5,7 @@ import { useChatStore } from '../state/chat-store'
 
 import type { CodebuffApiClient } from './codebuff-api'
 import type { Logger } from '@codebuff/common/types/contracts/logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 export interface FetchAndUpdateUsageParams {
   showBanner?: boolean
@@ -66,7 +67,7 @@ export async function fetchAndUpdateUsage(
   } catch (error) {
     loggerInstance.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
         errorStack: error instanceof Error ? error.stack : undefined,
       },
       'Error fetching usage',

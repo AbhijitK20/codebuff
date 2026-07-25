@@ -499,6 +499,18 @@ function safeStringify(value: unknown, maxLength = 10000): string | undefined {
   }
 }
 
+/**
+ * Safely extracts a human-readable error message from an unknown error value.
+ *
+ * Returns `error.message` for Error instances, or `String(error)` otherwise.
+ * This is the standard pattern used across the codebase; use this helper
+ * instead of inline `getErrorMessage(error)`.
+ */
+export function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message
+  return String(error)
+}
+
 export function getErrorObject(
   error: unknown,
   options: { includeRawError?: boolean } = {},

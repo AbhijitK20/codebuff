@@ -2,6 +2,7 @@ import { getWebsiteUrl } from './constants'
 
 import type { ComposioMetaToolName } from '@codebuff/common/constants/composio'
 import type { ToolResultOutput } from '@codebuff/common/types/messages/content-part'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 type ComposioExecuteResponse = {
   output: ToolResultOutput[]
@@ -69,7 +70,7 @@ export async function executeComposioToolViaServer(params: {
       {
         type: 'json',
         value: {
-          errorMessage: error instanceof Error ? error.message : String(error),
+          errorMessage: getErrorMessage(error),
         },
       },
     ]

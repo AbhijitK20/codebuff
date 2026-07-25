@@ -23,6 +23,7 @@ import {
   FETCH_IDLE_TIMEOUT_USER_MESSAGE,
   TRANSIENT_NETWORK_ERROR_USER_MESSAGE,
   extractApiErrorDetails,
+  getErrorMessage,
   isFetchIdleTimeoutError,
   isTransientNetworkError,
 } from '@codebuff/common/util/error'
@@ -231,7 +232,7 @@ export function cloneSessionState(
     mainAgentState = JSON.parse(JSON.stringify(state.mainAgentState))
   } catch (error) {
     logger?.debug?.(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'JSON clone of mainAgentState failed; falling back to cloneDeep',
     )
     mainAgentState = cloneDeep(state.mainAgentState)
@@ -655,7 +656,7 @@ async function runOnce({
         )
       } catch (error) {
         logger?.debug?.(
-          { error: error instanceof Error ? error.message : String(error) },
+          { error: getErrorMessage(error) },
           'onStateSnapshot handler threw',
         )
       }
@@ -828,7 +829,7 @@ async function handleToolCall({
             type: 'json',
             value: {
               errorMessage:
-                error instanceof Error ? error.message : String(error),
+                getErrorMessage(error),
             },
           },
         ],

@@ -18,6 +18,7 @@ import { writeFileAtomic, writeFileAtomicAsync } from './write-file-atomic'
 
 import type { ChatMessage, ContentBlock } from '../types/chat'
 import type { RunState } from '@codebuff/sdk'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const RUN_STATE_FILENAME = 'run-state.json'
 
@@ -214,7 +215,7 @@ type SaveErrorClass = 'cyclic' | 'oom' | 'disk' | 'other'
 function classifySaveError(error: unknown): SaveErrorClass {
   const fromStringify = classifyStringifyError(error)
   if (fromStringify) return fromStringify
-  const msg = error instanceof Error ? error.message : String(error)
+  const msg = getErrorMessage(error)
   // Environmental filesystem failures: retrying won't help and there is
   // nothing to fix server-side (full disk, AV holding a rename lock, etc.).
   if (/ENOSPC|EDQUOT|EROFS|EPERM|EACCES|EBUSY|EMFILE|ENFILE/.test(msg)) {
@@ -288,7 +289,7 @@ function serializeChatState(
           {
             part,
             errorClass,
-            error: error instanceof Error ? error.message : String(error),
+            error: getErrorMessage(error),
             ...chatShapeSummary(runState, messages),
           },
           'Failed to serialize chat state',
@@ -312,7 +313,7 @@ function logSaveWriteFailure(
     errorClass === 'other' ? 'error' : 'warn',
     {
       errorClass,
-      error: error instanceof Error ? error.message : String(error),
+      error: getErrorMessage(error),
     },
     message,
   )
@@ -513,7 +514,7 @@ export function loadMostRecentChatState(
       logger.warn(
         {
           runStatePath,
-          error: error instanceof Error ? error.message : String(error),
+          error: getErrorMessage(error),
         },
         'Could not read run state; restoring transcript without agent context',
       )
@@ -528,7 +529,7 @@ export function loadMostRecentChatState(
       logger.warn(
         {
           messagesPath,
-          error: error instanceof Error ? error.message : String(error),
+          error: getErrorMessage(error),
         },
         'Could not read chat messages; restoring agent context without transcript',
       )
@@ -567,7 +568,7 @@ export function loadMostRecentChatState(
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Failed to load chat state',
     )
@@ -595,7 +596,7 @@ export function clearChatState(): void {
   } catch (error) {
     logger.error(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Failed to clear chat state',
     )

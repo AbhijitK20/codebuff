@@ -41,6 +41,7 @@ import type {
   ProjectFileContext,
 } from '@codebuff/common/util/file'
 import type { ToolCallPart, ToolSet } from 'ai'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 export type CustomToolCall = {
   toolName: string
@@ -117,7 +118,7 @@ function parseStringifiedToolInput(
         parsed = repaired
         parseError = undefined
       } else {
-        parseError = error instanceof Error ? error.message : String(error)
+        parseError = getErrorMessage(error)
       }
       break
     }

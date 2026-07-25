@@ -2,6 +2,7 @@ import * as path from 'path'
 
 import type { CodebuffToolOutput } from '@codebuff/common/tools/list'
 import type { CodebuffFileSystem } from '@codebuff/common/types/filesystem'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 export async function listDirectory(params: {
   directoryPath: string
@@ -39,7 +40,7 @@ export async function listDirectory(params: {
       },
     ]
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error)
+    const errorMessage = getErrorMessage(error)
     return [
       {
         type: 'json',

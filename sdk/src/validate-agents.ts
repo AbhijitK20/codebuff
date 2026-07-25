@@ -6,6 +6,7 @@ import {
 import { getWebsiteUrl } from './constants'
 
 import type { AgentDefinition } from '@codebuff/common/templates/initial-agents-dir/types/agent-definition'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 export interface ValidationResult {
   success: boolean
@@ -118,7 +119,7 @@ export async function validateAgents(
       validationErrors = data.validationErrors || []
     } catch (error) {
       const errorMessage =
-        error instanceof Error ? error.message : String(error)
+        getErrorMessage(error)
 
       return {
         success: false,

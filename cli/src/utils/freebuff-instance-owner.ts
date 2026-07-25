@@ -3,6 +3,7 @@ import path from 'path'
 
 import { getConfigDir } from './auth'
 import { logger } from './logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 interface FreebuffInstanceOwner {
   instanceId: string
@@ -51,7 +52,7 @@ export function recordFreebuffInstanceOwner(instanceId: string): void {
     )
   } catch (error) {
     logger.debug(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       '[freebuff-session] Failed to record local owner',
     )
   }

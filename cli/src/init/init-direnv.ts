@@ -8,6 +8,7 @@ import os from 'os'
 import path from 'path'
 
 import { logger } from '../utils/logger'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 /**
  * Search up the directory tree for .envrc, stopping at git root.
@@ -92,7 +93,7 @@ export function getDirenvExport(envrcDir: string): Record<string, string | null>
     return envVars
   } catch (error) {
     logger.debug(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'Failed to run direnv export',
     )
     return null

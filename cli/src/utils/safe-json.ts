@@ -1,3 +1,4 @@
+import { getErrorMessage } from '@codebuff/common/util/error'
 /**
  * JSON serialization for chat-state persistence that survives the two ways
  * JSON.stringify fails on real transcripts in prod:
@@ -42,7 +43,7 @@ export function classifyStringifyError(
   error: unknown,
 ): 'cyclic' | 'oom' | null {
   const msg = (
-    error instanceof Error ? error.message : String(error)
+    getErrorMessage(error)
   ).toLowerCase()
   // Bun: "JSON.stringify cannot serialize cyclic structures."
   // Node: "Converting circular structure to JSON"

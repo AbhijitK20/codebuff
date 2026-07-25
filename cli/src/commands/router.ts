@@ -27,6 +27,7 @@ import { IS_FREEBUFF } from '../utils/constants'
 import { getSystemProcessEnv } from '../utils/env'
 import { getSystemMessage, getUserMessage } from '../utils/message-history'
 import {
+import { getErrorMessage } from '@codebuff/common/util/error'
   capturePendingAttachments,
   hasProcessingFiles,
   hasProcessingImages,
@@ -148,7 +149,7 @@ export function runBashCommand(command: string) {
     })
     .catch((error) => {
       const errorMessage =
-        error instanceof Error ? error.message : String(error)
+        getErrorMessage(error)
 
       // Track terminal command completion with error
       const durationMs = Date.now() - startTime

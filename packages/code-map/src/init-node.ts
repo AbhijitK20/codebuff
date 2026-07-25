@@ -3,6 +3,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 
 import { Parser } from 'web-tree-sitter'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const TREE_SITTER_WASM_ENV_VAR = 'CODEBUFF_TREE_SITTER_WASM_PATH'
 const WASM_BINARY_GLOBAL_KEY = '__CODEBUFF_TREE_SITTER_WASM_BINARY__'
@@ -89,7 +90,7 @@ function downloadWasmTo(targetPath: string): string | null {
     } catch (err) {
       process.stderr.write(
         `[tree-sitter] download from ${url} failed: ${
-          err instanceof Error ? err.message : String(err)
+          getErrorMessage(err)
         }\n`,
       )
     }

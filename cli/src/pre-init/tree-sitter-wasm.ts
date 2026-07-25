@@ -21,6 +21,7 @@
 
 import { existsSync, readFileSync } from 'fs'
 import { dirname, isAbsolute, join, resolve } from 'path'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 // Where to look for the sibling tree-sitter.wasm. We can't just use
 // `dirname(process.execPath)`: at pre-init time inside a bun --compile
@@ -87,7 +88,7 @@ if (siblingPath) {
       '[tree-sitter pre-init] readFileSync failed for sibling wasm at',
       siblingPath,
       '—',
-      err instanceof Error ? err.message : String(err),
+      getErrorMessage(err),
     )
   }
 }

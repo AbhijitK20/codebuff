@@ -6,6 +6,7 @@ import {
   type PublishResult,
 } from '../commands/publish'
 import { usePublishStore } from '../state/publish-store'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 // Query keys for type-safe cache management
 export const publishQueryKeys = {
@@ -53,7 +54,7 @@ export function usePublishMutation(deps: UsePublishMutationDeps = {}) {
     onError: (error) => {
       setErrorResult({
         error: 'Publish failed',
-        details: error instanceof Error ? error.message : String(error),
+        details: getErrorMessage(error),
       })
     },
   })

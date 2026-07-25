@@ -10,6 +10,7 @@ import { CHAT_LOG_FILENAME, logger } from './logger'
 import { getProjectDataDir } from '../project-files'
 
 import type { ChatMessage } from '../types/chat'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 export interface ChatHistoryEntry {
   chatId: string
@@ -115,7 +116,7 @@ export function getAllChats(
         logger.debug(
           {
             chatId: info.chatId,
-            error: error instanceof Error ? error.message : String(error),
+            error: getErrorMessage(error),
           },
           'Failed to read chat messages',
         )
@@ -134,7 +135,7 @@ export function getAllChats(
     return chats
   } catch (error) {
     logger.error(
-      { error: error instanceof Error ? error.message : String(error) },
+      { error: getErrorMessage(error) },
       'Failed to list chats',
     )
     return []
@@ -219,7 +220,7 @@ export function deleteChatSession(chatId: string, dataDir?: string): boolean {
     return true
   } catch (error) {
     logger.error(
-      { chatId, error: error instanceof Error ? error.message : String(error) },
+      { chatId, error: getErrorMessage(error) },
       'Failed to delete chat session',
     )
     return false

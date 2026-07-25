@@ -10,6 +10,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { cpus, networkInterfaces } from 'node:os'
 
+import { getErrorMessage } from '@codebuff/common/util/error'
 import { AnalyticsEvent } from '@codebuff/common/constants/analytics-events'
 
 import { trackEvent } from './analytics'
@@ -179,7 +180,7 @@ export async function calculateFingerprint(): Promise<string> {
     logger.info(
       {
         errorMessage:
-          enhancedError instanceof Error ? enhancedError.message : String(enhancedError),
+          getErrorMessage(enhancedError),
         fingerprintType: 'enhanced_failed_fallback',
       },
       'Enhanced CLI fingerprinting failed, using legacy fallback',
@@ -205,7 +206,7 @@ export async function calculateFingerprint(): Promise<string> {
       logger.error(
         {
           errorMessage:
-            legacyError instanceof Error ? legacyError.message : String(legacyError),
+            getErrorMessage(legacyError),
           fingerprintType: 'failed',
         },
         'Both enhanced and legacy fingerprint generation failed',

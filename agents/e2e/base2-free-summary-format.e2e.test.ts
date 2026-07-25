@@ -16,6 +16,7 @@ import base2Free from '../base2/base2-free'
 import contextPruner from '../context-pruner'
 
 import type { PrintModeEvent } from '@codebuff/common/types/print-mode'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 /**
  * Patterns that indicate the model is imitating the summarized tool call format
@@ -372,7 +373,7 @@ describe('Base2-Free Summary Format Compliance', () => {
             imitationMatches: [],
             hadToolCalls: false,
             textOutput: '',
-            error: error instanceof Error ? error.message : String(error),
+            error: getErrorMessage(error),
           }
         }
       }

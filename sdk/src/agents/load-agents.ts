@@ -6,6 +6,7 @@ import { pathToFileURL } from 'url'
 import { validateAgents } from '../validate-agents'
 
 import type { AgentDefinition } from '@codebuff/common/templates/initial-agents-dir/types/agent-definition'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 /**
  * Agent definition with source file path metadata.
@@ -266,7 +267,7 @@ export async function loadLocalAgents({
         resolveAgentMcpEnv(processedAgentDefinition)
       } catch (error) {
         if (verbose) {
-          console.error(error instanceof Error ? error.message : String(error))
+          console.error(getErrorMessage(error))
         }
         continue
       }

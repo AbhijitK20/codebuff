@@ -41,6 +41,7 @@ import { saveFreebuffModelPreference } from '../utils/settings'
 
 import type { FreebuffSessionResponse } from '../types/freebuff-session'
 import type {
+import { getErrorMessage } from '@codebuff/common/util/error'
   FreebuffCountryBlockReason,
   FreebuffIpPrivacySignal,
 } from '@codebuff/common/types/freebuff-session'
@@ -499,7 +500,7 @@ export function useFreebuffSession(): UseFreebuffSessionResult {
         ) {
           return
         }
-        const msg = err instanceof Error ? err.message : String(err)
+        const msg = getErrorMessage(err)
         consecutiveFailures++
         const retryAfterMs =
           err instanceof FreebuffSessionRequestError

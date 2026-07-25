@@ -8,6 +8,7 @@ import { AGENT_MODES } from './constants'
 import { logger } from './logger'
 
 import type { AgentMode } from './constants'
+import { getErrorMessage } from '@codebuff/common/util/error'
 
 const DEFAULT_SETTINGS: Settings = {
   mode: 'DEFAULT' as const,
@@ -74,7 +75,7 @@ export const loadSettings = (): Settings => {
   } catch (error) {
     logger.debug(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error reading settings',
     )
@@ -151,7 +152,7 @@ export const saveSettings = (newSettings: Partial<Settings>): void => {
   } catch (error) {
     logger.debug(
       {
-        error: error instanceof Error ? error.message : String(error),
+        error: getErrorMessage(error),
       },
       'Error saving settings',
     )

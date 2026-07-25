@@ -5,6 +5,7 @@ import { getApiClient, setApiClientAuthToken } from '../utils/codebuff-api'
 import { loadAgentDefinitions, getLoadedAgentsData } from '../utils/local-agent-registry'
 
 import type {
+import { getErrorMessage } from '@codebuff/common/util/error'
   PublishAgentsErrorResponse,
   PublishAgentsResponse,
 } from '@codebuff/common/types/api/agents/publish'
@@ -197,7 +198,7 @@ export async function handlePublish(agentIds: string[]): Promise<PublishResult> 
     return {
       success: false,
       error: 'Publish failed',
-      details: error instanceof Error ? error.message : String(error),
+      details: getErrorMessage(error),
     }
   }
 }

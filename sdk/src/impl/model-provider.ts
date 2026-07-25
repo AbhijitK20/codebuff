@@ -18,7 +18,7 @@ import {
   isOpenAIProviderModel,
   toOpenAIModelId,
 } from '@codebuff/common/constants/chatgpt-oauth'
-import { isTransientNetworkError } from '@codebuff/common/util/error'
+import { getErrorMessage,  isTransientNetworkError } from '@codebuff/common/util/error'
 import {
   OpenAICompatibleChatLanguageModel,
   VERSION,
@@ -220,7 +220,7 @@ function fetchWithRetryableNetworkErrors(
             ? input.toString()
             : input.url
       throw new APICallError({
-        message: error instanceof Error ? error.message : String(error),
+        message: getErrorMessage(error),
         cause: error,
         url,
         requestBodyValues: {},
