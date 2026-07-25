@@ -1,8 +1,5 @@
 {
   "extends": "../tsconfig.base.json",
-  "ts-node": {
-    "esm": true
-  },
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "@opentui/react",

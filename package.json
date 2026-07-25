@@ -63,10 +63,7 @@
     "ignore": "^6.0.2",
     "lodash": "4.17.23",
     "prettier": "^3.7.4",
-    "ts-node": "^10.9.2",
     "ts-pattern": "^5.9.0",
-    "tsc-alias": "^1.8.16",
-    "tsconfig-paths": "4.2.0",
     "typescript": "5.5.4",
     "typescript-eslint": "^7.17.0"
   },
