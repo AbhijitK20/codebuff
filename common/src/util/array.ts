@@ -1,9 +1,5 @@
 import { compact, flattenDeep, isEqual } from 'lodash'
 
-export function filterDefined<T>(array: (T | null | undefined)[]) {
-  return array.filter((item) => item !== null && item !== undefined) as T[]
-}
-
 type Falsey = false | undefined | null | 0 | ''
 type FalseyValueArray<T> = T | Falsey | FalseyValueArray<T>[]
 
